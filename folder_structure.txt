@@ -1,0 +1,48 @@
+crate-organizer-app/
+├── client/                          # React frontend
+│   ├── assets/                      # Images, fonts, icons
+│   ├── components/                 
+│   │   ├── CrateCreator.jsx
+│   │   ├── Filtrations.jsx
+│   │   └── TableDisplay.jsx
+│   ├── styles/
+│   │   └── global.css
+│   ├── App.jsx
+│   ├── index.html
+│   ├── main.jsx                    # React entry point
+│   └── preload.js                  # Electron preload script
+│
+├── main/                           # Electron main process
+│   └── index.js                    # Electron entry (must match "main" in package.json)
+│
+├── server/                         # Node.js backend for logic, APIs, and tooling
+│   ├── crate-tools/
+│   │   ├── crateEncoder.js
+│   │   └── crateParser.js
+│   │
+│   ├── lastfm/
+│   │   └── lastFmSearch.js
+│   │
+│   ├── spotify/
+│   │   ├── metadataCleaner.js
+│   │   ├── mp3Tagger.js
+│   │   ├── spotifyAuth.js
+│   │   └── spotifySearch.js
+│   │
+│   ├── tagging/
+│   │   ├── batchGenreTagger.js
+│   │   └── genreTaggerPipeline.js
+│   │
+│   ├── routes/
+│   │   └── crateRoutes.js
+│   │
+│   ├── uploads/                    # MP3 or crate uploads (temporary or persistent)
+│   │
+│   ├── batchProcessor.js          # Handles bulk operations like tagging
+│   ├── ipcHandlers.js             # Electron <-> Node IPC bridge
+│   ├── server.js                  # Express app setup
+│   └── test-decode.js             # Testing crate decoding
+│
+├── node_modules/
+├── package.json
+└── .env                           # for api keys.

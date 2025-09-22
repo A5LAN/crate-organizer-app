@@ -1,0 +1,57 @@
+{
+  "name": "crate-organizer-app",
+  "version": "0.1.0",
+  "description": "Create and manage Serato crates from your music folders.",
+  "author": "Okan Dodanli",
+  "main": "main/index.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "concurrently \"npm:dev:react\" \"npm:dev:electron\" \"npm:dev:server\"",
+    "dev:react": "vite",
+    "dev:electron": "wait-on http://localhost:5173 && npm run electron-delayed",
+    "electron-delayed": "node -e \"setTimeout(() => require('child_process').exec('electron .'), 1000)\"",
+    "dev:server": "node server/server.js",
+    "build": "vite build",
+    "dist": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.seratocrate.app",
+    "productName": "SeratoCrateApp",
+    "directories": {
+      "buildResources": "assets",
+      "output": "dist"
+    },
+    "files": [
+      "dist/**",
+      "main/**",
+      "client/preload.js",
+      "package.json",
+      "server/**"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    }
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0",
+    "electron": "latest",
+    "electron-builder": "latest",
+    "vite": "latest",
+    "wait-on": "latest"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^4.6.0",
+    "axios": "^1.10.0",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "iconv-lite": "^0.6.3",
+    "multer": "^2.0.1",
+    "music-metadata": "latest",
+    "node-fetch": "^3.3.2",
+    "node-id3": "^0.2.9",
+    "react": "latest",
+    "react-dom": "latest"
+  }
+}
